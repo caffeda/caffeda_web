@@ -1,13 +1,15 @@
 @font-face{font-family:Syne;font-weight:800;font-display:swap;src:url(../assets/fonts/syne-latin-800-normal.woff2)}
 @font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(../assets/fonts/archivo-latin-400-normal.woff2)}
 @font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(../assets/fonts/archivo-latin-600-normal.woff2)}
-:root{--n:#292626;--c:#EDEDED;--r:#B30E1B;--pad:clamp(20px,5vw,72px);color-scheme:dark}
+:root{--n:#292626;--c:#EDEDED;--r:#B30E1B;--pad:clamp(20px,5vw,72px);--curva:16px;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;interpolate-size:allow-keywords}
 /* Fondo: negro arriba y vinotinto al final (#5f1019). Recorre toda la página, así que se enrojece al bajar */
 html{min-height:100%}
 body{min-height:100vh;background:var(--n) linear-gradient(var(--n) 6%,#3a1e21 38%,#4d171d 70%,#5f1019) no-repeat;color:var(--c);font:1rem/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
+/* Esquinas de las fotos: cambia --curva arriba (0 = rectas) */
+.gal button,.split img,.proy img,.cat,.ph:not(.slide),dialog img{border-radius:var(--curva)}
 a{color:inherit}
 h1,h2,h3{font-family:Syne,sans-serif;font-weight:800;line-height:1;text-transform:uppercase;text-wrap:balance}
 h2{font-size:clamp(1.15rem,5vw,5.5rem)}
