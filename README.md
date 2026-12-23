@@ -46,7 +46,7 @@ En GitHub: abre `js/config.js` → icono del lápiz → cambia el texto entre co
 - **Aviso "Disponible para asignaciones":** `disponible`. Cambia `texto`, o pon `mostrar: false` para ocultarlo.
 - **Textos de cada sección:** `textos`.
 - **Correo, teléfono, Instagram y logotipo:** `correo`, `telefono`, `instagram`, `logo`.
-- **Portada:** `hero`. `segundos` es el tiempo entre fotos, `fotos` las de Deportes, `estudio` la lista de donde salen 5 al azar y `siempre` las que salen en todas las visitas.
+- **Portada:** `hero`. `segundos` es el tiempo entre fotos, `fotos` las de Deportes, `estudio` permite sumar algunas de Estudio al azar (`cuantas`) y `siempre` las que salen en todas las visitas.
 - **Fotos grandes:** `destacadas`. **Proyectos de Deportes:** `proyectos`.
 - **Orden de las galerías:** `galerias`. Cada línea `["foto-1", "foto-2"]` es una fila. Mueve los nombres o las líneas.
 - **Quitar una foto:** borra su nombre de la fila.
