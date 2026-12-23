@@ -13,6 +13,10 @@ h2{font-size:clamp(1.15rem,5vw,5.5rem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad) 30px;background:linear-gradient(#292626e6,#292626a8 55%,transparent);color:var(--c)}
 .logo img{width:clamp(130px,14vw,190px)}
+.estado{display:flex;align-items:center;gap:10px;margin:0 auto 0 clamp(20px,3vw,44px);font-size:.85rem;text-decoration:none;white-space:nowrap}
+.estado::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f,0 0 18px #35d07f99;animation:luz 2.2s ease-in-out infinite}
+.estado:hover{text-decoration:underline;text-underline-offset:4px}
+@keyframes luz{50%{opacity:.4}}
 .menu{display:flex;gap:28px;list-style:none}
 .menu a{text-decoration:none;font-size:.9rem;font-weight:600;padding-block:8px;border-bottom:2px solid transparent;transition:border-color .25s}
 .menu a:hover,.menu a[aria-current]{border-color:var(--r)}
@@ -161,6 +165,10 @@ body::before{box-shadow:0 6px 0 var(--r);animation:abrir .6s .22s cubic-bezier(.
 .ig{width:54px;height:54px}
 .split.inv>:first-child{order:0}
 .cat{min-height:66vh}
+.nav{flex-wrap:wrap;background:linear-gradient(#292626f0,#292626c4 66%,transparent)}
+.split h1,.split h2{font-size:min(2.1rem,9vw)}
+.tit h3{font-size:min(1.2rem,5.2vw)}
+.estado{order:3;flex-basis:100%;margin:0;font-size:.8rem;gap:8px}
 .burger{display:block;background:none;border:0;color:inherit;font:600 .9rem Archivo,sans-serif;padding:10px}
 .menu{display:none;position:absolute;top:100%;right:var(--pad);flex-direction:column;align-items:flex-end;gap:4px;background:var(--n);padding:14px 20px}
 .menu.abierto{display:flex}
