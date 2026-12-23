@@ -4,7 +4,7 @@
   if (usar) {
     f.action = 'https://formsubmit.co/' + (C.formulario.alias || C.correo);
     f.elements._subject.value = C.formulario.asunto;
-    f.elements._next.value = new URL('gracias.html', location.href).href;
+    f.elements._next.value = new URL('gracias', location.href).href;
   }
   f.onsubmit = e => {
     e.preventDefault();
