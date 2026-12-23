@@ -48,7 +48,7 @@ window.CONFIG = {
   destacadas: {
     deportes: "lauma3-6",       // Inicio, categoría Deportes
     retratos: "manu2",          // Inicio, categoría Retratos
-    introDeportes: "bjj-26",
+    introDeportes: "bjj-20",
     urbano: "manu",
     estudio: "guarno13",
     perfil: "yosesion"
@@ -57,7 +57,7 @@ window.CONFIG = {
   // Proyectos destacados de Deportes, en orden
   proyectos: [
     { titulo: "Las 6 Horas de Bogotá", foto: "lauma3-8", enlace: "#automovilismo" },
-    { titulo: "Entrenamiento de jiu-jitsu", foto: "bjj-20", enlace: "#contacto-deportes" }
+    { titulo: "Deportes de contacto", foto: "bjj-26", enlace: "#contacto-deportes" }
   ],
 
   // Cada línea [ ... ] es una fila de la galería
