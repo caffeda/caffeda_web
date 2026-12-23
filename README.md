@@ -44,7 +44,7 @@ En GitHub: abre `js/config.js` → icono del lápiz → cambia el texto entre co
 
 - **Frase de portada:** `frase`. Mientras esté vacía aparece "David Cárdenas".
 - **Aviso "Disponible para asignaciones":** `disponible`. Cambia `texto`, o pon `mostrar: false` para ocultarlo.
-- **Textos de cada sección:** `textos`.
+- **Textos de cada sección y línea de la portada:** `textos`.
 - **Correo, teléfono, Instagram y logotipo:** `correo`, `telefono`, `instagram`, `logo`.
 - **Portada:** `hero`. `segundos` es el tiempo entre fotos, `fotos` las de Deportes, `estudio` permite sumar algunas de Estudio al azar (`cuantas`) y `siempre` las que salen en todas las visitas.
 - **Fotos grandes:** `destacadas`. **Proyectos de Deportes:** `proyectos`.
@@ -76,4 +76,4 @@ No funciona abriendo los archivos desde el computador. Si FormSubmit te da un c�
 
 ## Tipografías
 
-Syne (títulos) y Archivo (texto y menú), licencia SIL OFL, paquetes Fontsource, incluidas en `assets/fonts/`.
+Syne en tu nombre y los títulos; Urbanist SemiBold 600 en los textos, el menú y los botones (500 en los párrafos legales). Son de Google Fonts, licencia SIL OFL, incluidas en `assets/fonts/`. Para poner los títulos en mayúsculas, en `css/styles.css` cambia `--caja:none` por `--caja:uppercase`.
