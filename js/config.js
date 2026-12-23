@@ -9,6 +9,8 @@ window.CONFIG = {
   correo: "davidfernandocarden@gmail.com",
   telefono: "+57 319 467 1701",   // aparece en Información legal
   instagram: "https://www.instagram.com/_caffeda",
+  // Aviso con punto verde junto al menú. mostrar: false lo oculta en toda la web
+  disponible: { mostrar: true, texto: "Disponible para asignaciones" },
   frase: "",   // tu frase de portada; vacía = aparece "David Cárdenas"
   formulario: { activo: true, asunto: "Nueva solicitud de cotización - CAFFEDA", alias: "" },   // alias = código que te da FormSubmit (opcional)
 
@@ -160,7 +162,6 @@ window.CONFIG = {
     "manos-en-su-oficio": { src: "assets/images/profile/fotomaraton/manos-en-su-oficio.webp", w: 2200, h: 1572, min: "miniaturas/manos-en-su-oficio.webp", alt: "Mujer mayor trabajando con las manos", titulo: "Manos en su Oficio" },
     "mi-calle-preferida": { src: "assets/images/profile/fotomaraton/mi-calle-preferida.webp", w: 2200, h: 1571, min: "miniaturas/mi-calle-preferida.webp", alt: "Callejón empedrado entre setos y ventanas verdes", titulo: "Mi Calle Preferida" },
     "miradas-diferentes": { src: "assets/images/profile/fotomaraton/miradas-diferentes.webp", w: 2200, h: 1571, min: "miniaturas/miradas-diferentes.webp", alt: "Dos personas tomándose de la mano en la calle", titulo: "Miradas Diferentes" },
-    "pedaleando-los-domingos": { src: "assets/images/profile/fotomaraton/pedaleando-los-domingos.webp", w: 1571, h: 2200, min: "miniaturas/pedaleando-los-domingos.webp", alt: "Jóvenes en bicicleta", titulo: "Pedaleando los Domingos" },
     "reflejos-de-la-ciudad": { src: "assets/images/profile/fotomaraton/reflejos-de-la-ciudad.webp", w: 2200, h: 1571, min: "miniaturas/reflejos-de-la-ciudad.webp", alt: "La ciudad reflejada en unas gafas de sol", titulo: "Reflejos de la Ciudad" },
     "rostros-con-historia": { src: "assets/images/profile/fotomaraton/rostros-con-historia.webp", w: 1571, h: 2200, min: "miniaturas/rostros-con-historia.webp", alt: "Persona con ruana de la Virgen de Guadalupe y bastón", titulo: "Rostros con Historia" },
     "sabores-de-bogota": { src: "assets/images/profile/fotomaraton/sabores-de-bogota.webp", w: 2200, h: 1571, min: "miniaturas/sabores-de-bogota.webp", alt: "Cocinera preparando un plato en su cocina", titulo: "Sabores de Bogotá" }

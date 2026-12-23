@@ -26,6 +26,8 @@ $$('[data-correo]').forEach(a => { a.href = 'mailto:' + C.correo; a.textContent 
 $$('[data-tel]').forEach(a => { a.href = 'tel:' + C.telefono.replace(/[^+\d]/g, ''); a.textContent = C.telefono; });
 $$('[data-foto]').forEach(e => { const cat = e.closest('.cat'); e.append(foto(C.destacadas[e.dataset.foto], e.dataset.foto, cat ? '(max-width:760px) 160vw, 80vw' : undefined)); if (!cat) revelar(e); const o = dato(C.destacadas[e.dataset.foto]); if (o && o.h > o.w && e.closest('.split')) e.closest('.split').classList.add('vert'); });
 $$('.tit, .split > :not([data-foto]), .faq h2, .cta h2').forEach(revelar);
+// Aviso de disponibilidad: lleva a Contacto
+if (C.disponible && C.disponible.mostrar) $('.nav .logo').after(Object.assign(document.createElement('a'), { className: 'estado', href: 'contacto.html', textContent: C.disponible.texto }));
 const burger = $('.burger');
 burger.onclick = () => burger.setAttribute('aria-expanded', $('.menu').classList.toggle('abierto'));
 const proy = $('#proyectos');
