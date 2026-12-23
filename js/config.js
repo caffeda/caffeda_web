@@ -94,7 +94,7 @@ window.CONFIG = {
       ["reflejos-de-la-ciudad"],
       ["rostros-con-historia", "miradas-diferentes"],
       ["bogota-entre-sombras", "bogota-florece"],
-      ["gestos-de-amor", "pedaleando-los-domingos"],
+      ["gestos-de-amor"],
       ["bogota-se-viste", "sabores-de-bogota"],
       ["entre-las-pulgas", "huellas-del-pasado"],
       ["mi-calle-preferida"]
