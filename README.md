@@ -43,6 +43,7 @@ Cambia TU-USUARIO por tu usuario de GitHub, sin el nombre del repositorio. Borra
 En GitHub: abre `js/config.js` → icono del lápiz → cambia el texto entre comillas → **Commit changes**.
 
 - **Frase de portada:** `frase`. Mientras esté vacía aparece "David Cárdenas".
+- **Aviso "Disponible para asignaciones":** `disponible`. Cambia `texto`, o pon `mostrar: false` para ocultarlo.
 - **Textos de cada sección:** `textos`.
 - **Correo, teléfono, Instagram y logotipo:** `correo`, `telefono`, `instagram`, `logo`.
 - **Portada:** `hero`. `segundos` es el tiempo entre fotos, `fotos` las de Deportes, `estudio` la lista de donde salen 5 al azar y `siempre` las que salen en todas las visitas.
