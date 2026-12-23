@@ -56,6 +56,8 @@ En GitHub: abre `js/config.js` → icono del lápiz → cambia el texto entre co
 
 Los títulos, las preguntas frecuentes y el texto legal se editan en cada `.html`. Las preguntas frecuentes están en `index.html` y en `contacto.html`: si cambias una, cámbiala en los dos.
 
+**Direcciones:** los enlaces van sin `.html` (`caffedapics.com/contacto`). Los archivos sí conservan la extensión: no los renombres. Por eso los enlaces entre páginas no abren si pruebas la web desde tu computador.
+
 ## 4. Activar el formulario
 
 1. Con el sitio publicado, envía una consulta de prueba desde Contacto.
