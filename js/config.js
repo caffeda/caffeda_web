@@ -26,15 +26,15 @@ window.CONFIG = {
   hero: {
     segundos: 4,
     azar: true,    // false = en orden
-    fotos: [       // todas las de Deportes
-      "e001", "e002", "lauma3-6", "lauma3-8", "lauma3-12", "lauma3-16", "lauma3-24", "lauma3-29", "lauma3-35", "lauma3-37",
-      "bjj-8", "bjj-11", "bjj-15", "bjj-20", "bjj-21", "bjj-22", "bjj-25", "bjj-26", "bjj-30", "bjj-31"
+    fotos: [
+      "e001", "lauma3-8", "lauma3-12", "lauma3-16", "lauma3-37", "bjj-8", "bjj-11", "bjj-25",   // computador
+      "lauma3-24", "bjj-15", "bjj-21", "bjj-22", "bjj-30"                                       // celular
     ],
-    estudio: {     // de esta lista salen 5 distintas en cada visita
-      cuantas: 5,
+    estudio: {     // cuantas: 0 = ninguna. Con 2, por ejemplo, salen 2 al azar de esta lista
+      cuantas: 0,
       de: ["entero6", "guarno10", "guarno11", "guarno13", "guarno16", "medio6", "medio7", "ph6", "ph8"]
     },
-    siempre: ["companeros-de-cuatro-patas"],   // salen siempre, en computador y en celular
+    siempre: [],   // salen siempre, en computador y en celular. Ej.: ["companeros-de-cuatro-patas"]
     textoDerecha: ["companeros-de-cuatro-patas"],   // el nombre pasa a la derecha para no tapar la foto (solo computador)
     // Encuadre: horizontal y vertical, en porcentaje
     encuadre: {
