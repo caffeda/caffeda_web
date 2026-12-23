@@ -4,9 +4,9 @@
 :root{--n:#292626;--c:#EDEDED;--r:#B30E1B;--pad:clamp(20px,5vw,72px);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;interpolate-size:allow-keywords}
-/* Fondo: negro arriba y rojo al final. Recorre toda la página, así que se enrojece al bajar */
+/* Fondo: negro arriba y vinotinto al final (#5f1019). Recorre toda la página, así que se enrojece al bajar */
 html{min-height:100%}
-body{min-height:100vh;background:var(--n) linear-gradient(var(--n) 6%,#451b1f 38%,#7c151d 72%,var(--r)) no-repeat;color:var(--c);font:1rem/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{min-height:100vh;background:var(--n) linear-gradient(var(--n) 6%,#3a1e21 38%,#4d171d 70%,#5f1019) no-repeat;color:var(--c);font:1rem/1.65 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:Syne,sans-serif;font-weight:800;line-height:1;text-transform:uppercase;text-wrap:balance}
