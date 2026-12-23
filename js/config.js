@@ -49,7 +49,7 @@ window.CONFIG = {
     deportes: "lauma3-6",       // Inicio, categoría Deportes
     retratos: "manu2",          // Inicio, categoría Retratos
     introDeportes: "bjj-20",
-    urbano: "manu",
+    urbano: "jpmerchan19",
     estudio: "guarno13",
     perfil: "yosesion"
   },
@@ -77,10 +77,10 @@ window.CONFIG = {
       ["bjj-31", "bjj-25"]
     ],
     urbano: [
+      ["jpmerchan3", "jpmerchan14", "jpmerchan7"],
+      ["manu"],
       ["manu2", "manu3", "manu5"],
-      ["martin", "martin3"],
-      ["jpmerchan14"],
-      ["jpmerchan19", "jpmerchan3", "jpmerchan7"]
+      ["martin", "martin3"]
     ],
     estudio: [
       ["guarno10", "guarno11", "guarno16"],
