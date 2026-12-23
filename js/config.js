@@ -15,6 +15,7 @@ window.CONFIG = {
   formulario: { activo: true, asunto: "Nueva solicitud de cotización - CAFFEDA", alias: "" },   // alias = código que te da FormSubmit (opcional)
 
   textos: {
+    portada: "Fotógrafo de deportes y retratos en Bogotá",
     deportes: "Me enfoco en capturar el instante del máximo esfuerzo y las emociones de los deportistas antes, durante y después.",
     seisHoras: "La carrera más importante de Colombia.",
     urbano: "Cada persona tiene una forma única de habitar el mundo. A través de la luz, los gestos y el entorno, busco crear retratos que no solo muestren cómo te ves, sino que revelen tu esencia propia.",
@@ -24,24 +25,24 @@ window.CONFIG = {
 
   // Portada: cambia sola, al azar. De "fotos" usa las horizontales en computador y las verticales en celular
   hero: {
-    segundos: 4,
+    segundos: 3,
     azar: true,    // false = en orden
     fotos: [
-      "e001", "lauma3-8", "lauma3-12", "lauma3-16", "lauma3-37", "bjj-8", "bjj-11", "bjj-25",   // computador
+      "e001", "lauma3-8", "lauma3-12", "lauma3-16", "lauma3-35", "lauma3-37", "bjj-8", "bjj-11", "bjj-25",   // computador
       "lauma3-24", "bjj-15", "bjj-21", "bjj-22", "bjj-30"                                       // celular
     ],
     estudio: {     // cuantas: 0 = ninguna. Con 2, por ejemplo, salen 2 al azar de esta lista
       cuantas: 0,
       de: ["entero6", "guarno10", "guarno11", "guarno13", "guarno16", "medio6", "medio7", "ph6", "ph8"]
     },
-    siempre: [],   // salen siempre, en computador y en celular. Ej.: ["companeros-de-cuatro-patas"]
+    siempre: ["lauma3-35"],   // salen siempre, en computador y en celular. Ej.: ["companeros-de-cuatro-patas"]
     textoDerecha: ["companeros-de-cuatro-patas"],   // el nombre pasa a la derecha para no tapar la foto (solo computador)
     // Encuadre: horizontal y vertical, en porcentaje
     encuadre: {
       "entero6": "50% 10%", "guarno10": "50% 14%", "guarno11": "50% 14%", "guarno13": "50% 22%", "guarno16": "50% 30%",
       "medio6": "50% 20%", "medio7": "50% 22%", "ph6": "50% 8%", "ph8": "50% 8%", "companeros-de-cuatro-patas": "50% 100%"
     },
-    encuadreCelular: { "companeros-de-cuatro-patas": "78% 50%", "medio6": "62% 50%" }
+    encuadreCelular: { "lauma3-35": "58% 50%", "companeros-de-cuatro-patas": "78% 50%", "medio6": "62% 50%" }
   },
 
   // Fotos grandes de cada sección

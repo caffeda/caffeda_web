@@ -29,7 +29,10 @@ $$('[data-tel]').forEach(a => { a.href = 'tel:' + C.telefono.replace(/[^+\d]/g, 
 $$('[data-foto]').forEach(e => { const cat = e.closest('.cat'); e.append(foto(C.destacadas[e.dataset.foto], e.dataset.foto, cat ? '(max-width:760px) 160vw, 80vw' : undefined)); if (!cat) revelar(e); const o = dato(C.destacadas[e.dataset.foto]); if (o && o.h > o.w && e.closest('.split')) e.closest('.split').classList.add('vert'); });
 $$('.tit, .split > :not([data-foto]), .faq h2, .cta h2').forEach(revelar);
 // Aviso de disponibilidad: lleva a Contacto
-if (C.disponible && C.disponible.mostrar) $('.nav .logo').after(Object.assign(document.createElement('a'), { className: 'estado', href: 'contacto', textContent: C.disponible.texto }));
+if (C.disponible && C.disponible.mostrar) {
+  const e = Object.assign(document.createElement('a'), { className: 'estado', href: 'contacto', textContent: C.disponible.texto }), p = $('.presenta');
+  p ? p.prepend(e) : $('.nav .logo').after(e); // en el inicio va en la portada; en las demás, bajo el logo
+}
 const burger = $('.burger');
 burger.onclick = () => burger.setAttribute('aria-expanded', $('.menu').classList.toggle('abierto'));
 const proy = $('#proyectos');
@@ -43,7 +46,7 @@ if (proy) (C.proyectos.length ? C.proyectos : [{}, {}]).forEach((p, i) => {
 // ---------- Transiciones entre secciones ----------
 const suave = matchMedia('(prefers-reduced-motion: reduce)'); // si el sistema pide menos movimiento, solo fundidos
 $$('.cat').forEach(e => io.observe(e));
-const NOMBRES = { index: 'Caffeda', deportes: 'Deportes', retratos: 'Retratos', perfil: 'Perfil', contacto: 'Contacto', legal: 'Legal' };
+const NOMBRES = { index: 'CAFFEDA', deportes: 'Deportes', retratos: 'Retratos', perfil: 'Perfil', contacto: 'Contacto', legal: 'Legal' };
 // Sube el telón con una palabra y luego ejecuta la acción
 function telon(palabra, accion) {
   if ($('.telon')) return;

@@ -14,7 +14,7 @@
     if (mazo.length > 1 && mazo[0] === ultima) mazo.push(mazo.shift());
   };
   // Mueve el nombre a la derecha cuando la foto lo pide
-  const texto = [$('.frase', h), $('.botones', h)];
+  const texto = [$('.frase', h), $('.pie', h)];
   const ubicar = (n, ya) => {
     const der = !alto.matches && (H.textoDerecha || []).includes(n);
     if (der === h.classList.contains('der')) return;
