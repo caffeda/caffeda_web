@@ -1,9 +1,11 @@
 // Portada del inicio: la foto llena la pantalla y al bajar aparecen el nombre y los datos
 (() => {
   const h = $('.portada'); if (!h) return;
-  const cont = $('.fotos', h), frase = $('.frase', h);
+  const cont = $('.fotos', h), frase = $('.frase', h), lente = crea('div', 'lente');
+  cont.append(lente); // aquí van las fotos: así el zoom de entrada no choca con el del scroll
   frase.textContent = C.frase || 'David Cárdenas';
   letras(frase);
+  const luz = conLuz(frase);
   const P = C.hero, { segundos = 4, azar = true, siempre = [] } = P, alto = matchMedia('(max-aspect-ratio: 1/1)');
   const barajar = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const estudio = P.estudio ? barajar(P.estudio.de).slice(0, P.estudio.cuantas) : [];
@@ -44,7 +46,7 @@
     if (t !== turno) return;
     if (quieta && actual) { siguiente = nueva; return; }
     const vieja = actual;
-    if (vieja) vieja.after(nueva); else { nueva.style.transition = 'none'; cont.prepend(nueva); }
+    if (vieja) vieja.after(nueva); else { nueva.style.transition = 'none'; lente.prepend(nueva); }
     nueva.offsetWidth; // aplica el estado inicial antes de la transición
     nueva.classList.add('on');
     ubicar(nueva.dataset.n, !vieja);
@@ -57,7 +59,26 @@
   };
   h.classList.add('arriba');
   if (scrollY < 10) H.classList.add('en-portada');
-  const escena = Escenas.crear(h, p => {
+  // Lo que pasa al bajar: la foto se queda, se oscurece y van saliendo nombre y datos
+  const guion = () => {
+    const estado = $('.datos .estado', h);
+    const letra = $$(':scope > .pal > .le', frase), puesto = .185 + (letra.length - 1) * .009; // cuándo cae la última letra
+    return [
+      [cont, [[.86, { opacity: 1 }], [1, { opacity: 0 }]]],
+      [$('.velo', h), [[.04, { opacity: 0 }], [.26, { opacity: 1 }], [.86, { opacity: 1 }], [1, { opacity: 0 }]]],
+      [texto, [[.83, { opacity: 1 }], [.95, { opacity: 0 }]]],
+      ...(calma ? [] : [
+        [cont, [[0, { transform: 'scale(1)' }], [1, { transform: 'scale(1.09)' }]]],
+        [texto, [[.8, { transform: 'translate3d(0,0,0)' }], [1, { transform: 'translate3d(0,-70px,0)' }]]]
+      ]),
+      ...letra.map((l, i) => surge(l, .06 + i * .009, .185 + i * .009, '.7em', CURVA.suave)),
+      funde(luz, puesto - .03, puesto + .12),
+      ...(estado ? [surge(estado, .26, .385, '36px', CURVA.corta)] : []),
+      surge($('.oficio', h), .34, .465, '36px', CURVA.corta),
+      surge($('.botones', h), .43, .555, '36px', CURVA.corta)
+    ];
+  };
+  const escena = Escenas.crear(h, guion, p => {
     h.classList.toggle('arriba', p < .02);
     H.classList.toggle('en-portada', p < .04);
     h.classList.toggle('lista', p > .5);

@@ -2,7 +2,7 @@
   // ---------- Visor de fotos ----------
   const d = crea('dialog', 'visor');
   d.setAttribute('aria-label', 'Foto ampliada');
-  d.innerHTML = '<button class="x" type="button" aria-label="Cerrar">×</button><button class="prev" type="button" aria-label="Anterior">‹</button><img alt="" draggable="false"><p class="leyenda"><span class="titulo"></span><span class="cuenta"></span></p><button class="next" type="button" aria-label="Siguiente">›</button>';
+  d.innerHTML = '<i class="sombra"></i><button class="x" type="button" aria-label="Cerrar">×</button><button class="prev" type="button" aria-label="Anterior">‹</button><img alt="" draggable="false"><p class="leyenda"><span class="titulo"></span><span class="cuenta"></span></p><button class="next" type="button" aria-label="Siguiente">›</button>';
   document.body.append(d);
   const img = $('img', d), SUAVE = 'cubic-bezier(.2,.8,.2,1)';
   let lista = [], minis = [], k = 0, inicial = 0, alCerrar, cerrando = false;
@@ -38,7 +38,7 @@
     H.classList.add('bloqueado');
     d.showModal();
     if (calma) return d.animate({ opacity: [0, 1] }, 220);
-    d.animate({ backgroundColor: ['#29262600', '#292626f7'] }, { duration: 320 });
+    $('.sombra', d).animate({ opacity: [0, 1] }, { duration: 320 });
     const t = hacia(minis[i]);
     img.animate(t ? [{ transformOrigin: '0 0', transform: t }, { transformOrigin: '0 0', transform: 'none' }] : { opacity: [0, 1], scale: [.92, 1] }, { duration: 460, easing: SUAVE });
   }
@@ -48,7 +48,7 @@
     if (k !== inicial) alCerrar?.(k); // la galería queda en la última foto vista
     if (!calma) {
       const t = hacia(minis[k]);
-      d.animate({ backgroundColor: ['#292626f7', '#29262600'] }, { duration: 300, fill: 'forwards' });
+      $('.sombra', d).animate({ opacity: [1, 0] }, { duration: 300, fill: 'forwards' });
       $$('button, .leyenda', d).forEach(e => e.animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' }));
       await img.animate(t ? [{ transformOrigin: '0 0', transform: 'none' }, { transformOrigin: '0 0', transform: t }] : { opacity: [1, 0], scale: [1, .94] }, { duration: 320, easing: SUAVE, fill: 'forwards' }).finished;
     }
@@ -97,137 +97,121 @@
     return f;
   };
 
-  // Cinta: la sección se queda fija y las fotos avanzan de lado con el scroll.
-  // Cada fila de config.js es un bloque; dos horizontales seguidas van una encima de otra.
-  const cinta = (g, nombre, filas, todas) => {
-    const s = crea('section', 'cinta escena'), fija = crea('div', 'fija'), riel = crea('div', 'riel');
+  // Cada proyecto es una tira de fotos grandes que se desliza de lado: con el dedo, el trackpad,
+  // arrastrando con el mouse o con las flechas. El scroll vertical no las mueve: sigue al siguiente proyecto.
+  const tira = (g, nombre, todas) => {
+    const s = crea('section', 'proyecto'), carrusel = crea('div', 'carrusel'), cinta = crea('div', 'tira');
     const tit = g.previousElementSibling?.matches('header.tit') ? g.previousElementSibling : null;
-    s.setAttribute('aria-label', g.dataset.rotulo || tit?.querySelector('h2')?.textContent || nombre);
-    if (tit) { // el encabezado de la galería pasa a ser la primera tarjeta
-      s.id = tit.id;
-      tit.removeAttribute('id');
-      tit.classList.add('rotulo');
-      riel.append(tit);
-    }
-    if (todas.some(o => o?.titulo)) s.classList.add('con-titulos');
+    const titulo = g.dataset.rotulo || tit?.querySelector('h2')?.textContent || nombre;
+    s.setAttribute('aria-label', titulo);
+    cinta.setAttribute('role', 'group');
+    cinta.setAttribute('aria-label', 'Fotos de ' + titulo + ', se desliza de lado');
+    cinta.tabIndex = 0;
+    if (tit) { s.id = tit.id; tit.removeAttribute('id'); s.append(tit); }
+    else s.classList.add('sin-titulo');
+    if (todas.some(o => o?.titulo)) s.classList.add('con-pies');
+
     const tomas = [], minis = [];
-    let recorrido = 0, centros = [], ancho = 0, marcada = -1, escena;
-    filas.forEach(fila => {
-      const pila = fila.length === 2 && fila.every(o => o?.w && o.w / o.h > 1.2);
-      const bloque = crea('div', 'bloque' + (pila ? ' pila' : ''));
-      fila.forEach(o => {
-        const i = tomas.length, ar = o?.w ? o.w / o.h : 1.5;
-        const f = figura(o, nombre + ' ' + (i + 1), `(max-width:760px) 88vw, ${Math.round(ar * (pila ? 36 : 74))}vh`);
-        const mini = $('img', f);
-        f.className = 'toma';
-        f.style.setProperty('--ar', ar);
-        if (o) $('button', f).onclick = () => abrir(todas, minis, i, irA);
-        if (o && !o.w) mini.addEventListener('load', () => { o.w = mini.naturalWidth; o.h = mini.naturalHeight; f.style.setProperty('--ar', o.w / o.h); medir(); });
-        tomas.push(f);
-        minis.push(mini);
-        bloque.append(f);
-      });
-      riel.append(bloque);
-    });
-    const avance = crea('div', 'avance');
-    avance.setAttribute('aria-hidden', 'true');
-    avance.innerHTML = '<span class="cuenta"></span><i><b></b></i><span>Desliza</span>';
-    if (g.dataset.rotulo) fija.append(crea('p', 'etiqueta', g.dataset.rotulo));
-    fija.append(riel, avance);
-    s.append(fija);
-    g.replaceWith(s);
-
-    const cuenta = $('.cuenta', avance), barra = $('b', avance), dos = n => String(n).padStart(2, '0');
-    const pintar = p => {
-      const x = p * recorrido, punto = x + ancho * (.2 + .6 * p);
-      riel.style.transform = `translate3d(${-x}px, 0, 0)`;
-      barra.style.transform = `scaleX(${p})`;
-      let cual = 0, cerca = Infinity;
-      centros.forEach((c, i) => {
-        if (Math.abs(c - punto) < cerca) { cerca = Math.abs(c - punto); cual = i; }
-        // las fotos que se alejan del centro bajan un poco la luz
-        tomas[i].style.opacity = 1 - Math.min(Math.max(Math.abs(c - x - ancho / 2) / ancho - .4, 0) * 1.2, .6);
-      });
-      if (cual !== marcada) { marcada = cual; cuenta.textContent = `${dos(cual + 1)} / ${dos(tomas.length)}`; }
-    };
-    const medir = () => {
-      ancho = fija.clientWidth;
-      recorrido = Math.max(0, riel.scrollWidth - ancho);
-      const alto = `${Math.round(fija.offsetHeight + recorrido * .85)}px`;
-      if (s.style.height !== alto) s.style.height = alto;
-      centros = tomas.map(t => t.offsetLeft + t.offsetWidth / 2);
-      marcada = -1;
-      Escenas.medir();
-    };
-    escena = Escenas.crear(s, pintar);
-    new ResizeObserver(medir).observe(riel);
-    new ResizeObserver(medir).observe(fija);
-    medir();
-    // al acercarse, se cargan todas para que no aparezcan de golpe
-    new IntersectionObserver((es, obs) => { if (es.some(e => e.isIntersecting)) { minis.forEach(i => i.loading = 'eager'); obs.disconnect(); } }, { rootMargin: '120% 0px' }).observe(s);
-
-    // Lleva la cinta hasta una foto (teclado y cierre del visor)
-    function irA(i, suave = false) {
-      const x = Math.min(Math.max(centros[i] - ancho / 2, 0), recorrido);
-      scrollTo({ top: escena.inicio + (recorrido ? x / recorrido : 0) * escena.tramo, behavior: suave ? 'smooth' : 'instant' });
-      if (!suave) Escenas.ya(escena);
-    }
-    riel.addEventListener('focusin', e => { const t = e.target.closest('.toma'); if (t && e.target.matches(':focus-visible')) irA(tomas.indexOf(t), true); });
-
-    // El trackpad en horizontal y el arrastre con el dedo también mueven la cinta
-    const correr = dx => scrollBy({ top: dx * (recorrido ? escena.tramo / recorrido : 1), behavior: 'instant' });
-    fija.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); correr(e.deltaX); } }, { passive: false });
-    let ini = null, xa = 0, vel = 0, inercia = 0, lateral = false;
-    fija.addEventListener('pointerdown', e => { cancelAnimationFrame(inercia); ini = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY }; lateral = false; vel = 0; });
-    fija.addEventListener('pointermove', e => {
-      if (!ini) return;
-      if (!lateral) {
-        const dx = Math.abs(e.clientX - ini.x);
-        if (dx < 8 || dx < Math.abs(e.clientY - ini.y)) return;
-        lateral = true; xa = e.clientX;
+    const toma = o => {
+      const i = tomas.length, ar = o?.w ? o.w / o.h : 1.5;
+      const f = figura(o, nombre + ' ' + (i + 1), `(max-aspect-ratio: 1/1) 92vw, min(92vw, ${Math.round(ar * 84)}vh)`);
+      const mini = $('img', f);
+      f.className = 'toma';
+      f.style.setProperty('--ar', ar);
+      f.style.setProperty('--n', Math.min(i, 3));
+      if (o) {
+        mini.draggable = false;
+        $('button', f).onclick = () => abrir(todas, minis, i, irA);
+        if (!o.w) mini.addEventListener('load', () => { o.w = mini.naturalWidth; o.h = mini.naturalHeight; f.style.setProperty('--ar', o.w / o.h); });
       }
-      vel = xa - e.clientX; xa = e.clientX; correr(vel);
-    });
-    fija.addEventListener('pointerup', () => {
-      if (ini && lateral) (function rodar() { if (Math.abs(vel) < 1) return; correr(vel); vel *= .92; inercia = requestAnimationFrame(rodar); })();
-      ini = null;
-    });
-    fija.addEventListener('pointercancel', () => ini = null);
-  };
+      tomas.push(f);
+      minis.push(mini);
+      return f;
+    };
+    // En celular, dos horizontales seguidas se ven una encima de otra para llenar la pantalla
+    const apaisada = o => o?.w && o.w / o.h > 1.2;
+    for (let i = 0; i < todas.length; i++) {
+      if (apaisada(todas[i]) && apaisada(todas[i + 1])) {
+        const par = crea('div', 'par');
+        par.append(toma(todas[i]), toma(todas[++i]));
+        cinta.append(par);
+      } else cinta.append(toma(todas[i]));
+    }
 
-  // Cuadrícula por filas: se usa cuando el sistema pide menos movimiento
-  const rejilla = (g, nombre, filas, todas) => {
-    const minis = [];
-    let n = 0;
-    filas.forEach(fila => {
-      const r = crea('div', 'fila'), figs = [];
-      // Reparte el ancho según la proporción de cada foto para que la fila quede a la misma altura
-      const ajustar = () => {
-        const p = fila.map(o => o && o.w ? o.w / o.h : 1.5), suma = p.reduce((a, b) => a + b);
-        figs.forEach((f, j) => f.style.flex = p[j] + ' 1 0%');
-        r.style.maxWidth = `calc(92vh * ${suma} + ${16 * (fila.length - 1)}px)`;
-        return p.map(x => Math.round(92 * x / suma));
-      };
-      const anchos = ajustar();
-      fila.forEach((o, j) => {
-        const i = n++, f = figura(o, nombre + ' ' + (i + 1), `(max-width:760px) 92vw, ${anchos[j]}vw`), mini = $('img', f);
-        minis[i] = mini;
-        if (o) {
-          $('button', f).onclick = () => abrir(todas, minis, i);
-          if (!o.w) mini.addEventListener('load', () => { o.w = mini.naturalWidth; o.h = mini.naturalHeight; ajustar(); });
-        }
-        figs.push(f); r.append(f); revelar(f);
-      });
-      ajustar();
-      g.append(r);
+    const flecha = (clase, signo, texto) => {
+      const b = crea('button', 'flecha ' + clase, signo);
+      b.type = 'button';
+      b.setAttribute('aria-label', texto);
+      return b;
+    };
+    const ant = flecha('ant', '‹', 'Fotos anteriores'), sig = flecha('sig', '›', 'Fotos siguientes');
+    carrusel.append(cinta, ant, sig);
+    s.append(carrusel);
+    g.replaceWith(s);
+    // así cada proyecto cabe entero en la pantalla, con el título que tenga
+    if (tit) new ResizeObserver(() => s.style.setProperty('--tit', tit.offsetHeight + 'px')).observe(tit);
+
+    const suave = () => calma ? 'instant' : 'smooth';
+    const margen = () => parseFloat(getComputedStyle(cinta).paddingLeft);
+    const paradas = () => tomas.map(t => t.offsetLeft - margen());
+    const irA = i => cinta.scrollTo({ left: tomas[i].offsetLeft - margen(), behavior: 'instant' });
+    const mover = dir => {
+      const x = cinta.scrollLeft, p = paradas();
+      const meta = dir > 0 ? p.find(v => v > x + 10) : p.reverse().find(v => v < x - 10);
+      cinta.scrollTo({ left: meta ?? (dir > 0 ? cinta.scrollWidth : 0), behavior: suave() });
+    };
+    ant.onclick = () => mover(-1);
+    sig.onclick = () => mover(1);
+    cinta.addEventListener('keydown', e => { // con el teclado, cada flecha pasa una foto
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (dir) { e.preventDefault(); mover(dir); }
     });
+    const extremos = () => {
+      ant.classList.toggle('fin', cinta.scrollLeft < 10);
+      sig.classList.toggle('fin', cinta.scrollLeft > cinta.scrollWidth - cinta.clientWidth - 10);
+    };
+    cinta.addEventListener('scroll', extremos, { passive: true });
+    new ResizeObserver(extremos).observe(cinta);
+
+    // Arrastrar con el mouse (con el dedo y el trackpad ya lo hace el navegador)
+    let agarre = null, arrastro = false, espera = 0;
+    cinta.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      clearTimeout(espera);
+      agarre = { x: e.clientX, izq: cinta.scrollLeft, antes: e.clientX, v: 0 };
+      arrastro = false;
+    });
+    addEventListener('pointermove', e => {
+      if (!agarre) return;
+      if (!arrastro && Math.abs(e.clientX - agarre.x) < 6) return;
+      arrastro = true;
+      cinta.classList.add('arrastrando');
+      agarre.v = e.clientX - agarre.antes;
+      agarre.antes = e.clientX;
+      cinta.scrollLeft = agarre.izq - (e.clientX - agarre.x);
+    }, { passive: true });
+    addEventListener('pointerup', () => {
+      if (!agarre) return;
+      const meta = cinta.scrollLeft - agarre.v * 14; // conserva el impulso
+      agarre = null;
+      if (!arrastro) return;
+      const cerca = paradas().reduce((a, b) => Math.abs(b - meta) < Math.abs(a - meta) ? b : a);
+      cinta.scrollTo({ left: cerca, behavior: suave() });
+      espera = setTimeout(() => { cinta.classList.remove('arrastrando'); arrastro = false; }, 600);
+    });
+    // soltar después de arrastrar no debe abrir la foto
+    cinta.addEventListener('click', e => { if (arrastro) { e.preventDefault(); e.stopPropagation(); arrastro = false; } }, true);
+    cinta.addEventListener('dragstart', e => e.preventDefault());
+
+    // al acercarse, se cargan todas para que no aparezcan de golpe; al llegar, entran una tras otra
+    new IntersectionObserver((es, obs) => { if (es.some(e => e.isIntersecting)) { minis.forEach(i => i.loading = 'eager'); obs.disconnect(); } }, { rootMargin: '150% 0px' }).observe(s);
+    revelar(s, 'rv-tira');
   };
 
   $$('[data-galeria]').forEach(g => {
     const nombre = g.dataset.galeria, datos = C.galerias[nombre] || [];
-    const filas = (datos.length ? datos : [[null, null, null]]).map(x => [].concat(x).map(dato));
-    (calma ? rejilla : cinta)(g, nombre, filas, filas.flat());
+    tira(g, nombre, (datos.length ? datos : [null, null, null]).flat().map(dato));
   });
-  // Si se entra con #ancla, se vuelve a ubicar cuando las cintas ya tienen su altura
+  // Si se entra con #ancla, se vuelve a ubicar cuando las galerías ya tienen su altura
   if (location.hash) addEventListener('load', () => { const t = document.getElementById(location.hash.slice(1)); if (t) scrollTo({ top: destinoY(t), behavior: 'instant' }); });
 })();

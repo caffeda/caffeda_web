@@ -65,6 +65,16 @@ function letras(el) {
   });
 }
 
+// Copia del título que solo lleva el brillo: así la luz sale pareja aunque las letras se muevan una por una
+function conLuz(el) {
+  const luz = crea('span', 'luz');
+  luz.setAttribute('aria-hidden', 'true');
+  luz.append(...[...el.childNodes].map(n => n.cloneNode(true)));
+  el.classList.add('con-luz');
+  el.append(luz);
+  return luz;
+}
+
 // Aviso de disponibilidad: lleva a Contacto
 const hayAviso = C.disponible && C.disponible.mostrar;
 const aviso = () => Object.assign(crea('a', 'estado', C.disponible.texto), { href: 'contacto' });
@@ -117,13 +127,24 @@ if (raton && !calma) {
   H.classList.add('con-burbuja');
   const seguir = e => {
     g.style.translate = `${e.clientX}px ${e.clientY}px`;
-    const z = e.target.closest?.('.toma button, .gal button, .ventana, .proy a');
+    const z = e.target.closest?.('.toma button, .ventana, .proy a');
     if (z) g.textContent = z.matches('.ventana, .proy a') ? 'Entrar' : 'Ampliar';
-    g.classList.toggle('on', !!z);
+    g.classList.toggle('on', !!z && !z.closest('.arrastrando'));
   };
   addEventListener('pointermove', seguir, { passive: true });
   addEventListener('pointerover', seguir, { passive: true }); // al hacer scroll cambia la foto bajo el cursor
   H.addEventListener('pointerleave', () => g.classList.remove('on'));
+}
+
+// En las páginas con galerías la cabecera se aparta al bajar, para que las fotos llenen la pantalla
+if ($('[data-galeria]')) {
+  let antes = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - antes) < 8) return;
+    H.classList.toggle('cab-fuera', y > antes && y > 160);
+    antes = y;
+  }, { passive: true });
 }
 
 // ---------- Menú a pantalla completa ----------
@@ -203,7 +224,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenu(); });
 
 // ---------- Transiciones entre secciones ----------
 const NOMBRES = { index: '', deportes: 'Deportes', retratos: 'Retratos', perfil: 'Perfil', contacto: 'Contacto', legal: 'Legal' };
-const soltarTelon = () => $$('.telon, .telon *').forEach(e => e.getAnimations().forEach(a => a.cancel()));
+const soltarTelon = () => $('.telon').getAnimations({ subtree: true }).forEach(a => a.cancel());
 // Sube el telón (franja roja, negro y logo) y luego ejecuta la acción
 function telon(palabra, accion) {
   if (H.classList.contains('sale')) return;
@@ -267,14 +288,13 @@ document.addEventListener('pointerover', adelantar, { passive: true });
 document.addEventListener('touchstart', adelantar, { passive: true });
 
 // ---------- Entrada: el logo brilla en el centro y sube a su sitio ----------
-const RESPLANDOR = 'drop-shadow(0 0 12px #ededed73) drop-shadow(0 0 38px #b30e1bd9)';
-const SIN_BRILLO = 'drop-shadow(0 0 0 #ededed00) drop-shadow(0 0 0 #b30e1b00)';
 function volar(duracion, retraso = 0) {
   const halo = $('.telon .halo'), a = halo.getBoundingClientRect(), b = $('.nav .logo img').getBoundingClientRect();
   if (!a.width || !b.width) return Promise.resolve();
   const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  return halo.animate([{ transform: 'none', filter: RESPLANDOR }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})`, filter: SIN_BRILLO }],
-    { duration: duracion, delay: retraso, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }).finished;
+  const como = { duration: duracion, delay: retraso, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' };
+  halo.animate({ opacity: [1, 0] }, { ...como, pseudoElement: '::before' }); // el resplandor se apaga en el camino
+  return halo.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${b.width / a.width})` }], como).finished;
 }
 function terminarEntrada() {
   if (!H.matches('.intro, .llega')) return;
@@ -303,7 +323,7 @@ async function intro() {
   if (saltada || !H.classList.contains('intro')) return;
   if (calma) { await t.animate({ opacity: [1, 0] }, { duration: 450, fill: 'forwards' }).finished; return terminarEntrada(); }
   $('.telon .fondo').animate({ opacity: [1, 0] }, { duration: 850, delay: 200, easing: 'ease-in-out', fill: 'forwards' });
-  $('.portada .fotos')?.animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 1600, delay: 200, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  $('.portada .lente')?.animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 1600, delay: 200, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
   setTimeout(() => H.classList.add('entrando'), 550);
   await volar(950);
   terminarEntrada();
@@ -314,6 +334,8 @@ async function llegada() {
   await volar(600, 60);
   terminarEntrada();
 }
+// Las fotos de las secciones del inicio se dejan listas de una vez: así no se traba al aparecer
+addEventListener('load', () => $$('.ventana img').forEach(i => { i.loading = 'eager'; i.decode().catch(() => { }); }));
 addEventListener('DOMContentLoaded', () => {
   if (H.classList.contains('intro')) intro();
   else if (H.classList.contains('llega')) llegada();

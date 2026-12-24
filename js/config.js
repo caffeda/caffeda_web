@@ -63,8 +63,8 @@ window.CONFIG = {
     { titulo: "Deportes de contacto", foto: "bjj-26", enlace: "#contacto-deportes" }
   ],
 
-  // Cada línea [ ... ] es un bloque de la galería: las fotos avanzan de lado en este orden.
-  // Dos fotos horizontales en la misma línea salen una encima de otra.
+  // Cada galería es una tira que se desliza de lado, en este orden (las líneas son solo para leerlo mejor).
+  // En celular, dos fotos horizontales seguidas salen una encima de otra.
   galerias: {
     automovilismo: [
       ["e001"],
