@@ -15,7 +15,7 @@ window.CONFIG = {
   formulario: { activo: true, asunto: "Nueva solicitud de cotización - CAFFEDA", alias: "" },   // alias = código que te da FormSubmit (opcional)
 
   textos: {
-    portada: "Fotógrafo de deportes y retratos en Bogotá",
+    portada: "Fotógrafo en Bogotá y alrededores",
     deportes: "Me enfoco en capturar el instante del máximo esfuerzo y las emociones de los deportistas antes, durante y después.",
     seisHoras: "La carrera más importante de Colombia.",
     urbano: "Cada persona tiene una forma única de habitar el mundo. A través de la luz, los gestos y el entorno, busco crear retratos que no solo muestren cómo te ves, sino que revelen tu esencia propia.",
@@ -52,7 +52,9 @@ window.CONFIG = {
     introDeportes: "bjj-20",
     urbano: "jpmerchan19",
     estudio: "guarno13",
-    perfil: "yosesion"
+    perfil: "yosesion",
+    menuInicio: "lauma3-35",    // foto que acompaña a "Inicio" en el menú
+    menuContacto: "bjj-8"       // foto que acompaña a "Contacto" en el menú
   },
 
   // Proyectos destacados de Deportes, en orden
@@ -61,7 +63,8 @@ window.CONFIG = {
     { titulo: "Deportes de contacto", foto: "bjj-26", enlace: "#contacto-deportes" }
   ],
 
-  // Cada línea [ ... ] es una fila de la galería
+  // Cada línea [ ... ] es un bloque de la galería: las fotos avanzan de lado en este orden.
+  // Dos fotos horizontales en la misma línea salen una encima de otra.
   galerias: {
     automovilismo: [
       ["e001"],

@@ -8,10 +8,10 @@
   }
   f.onsubmit = e => {
     e.preventDefault();
-    if (usar) { b.textContent = 'Enviando…'; b.disabled = true; return telon('Enviando', () => f.submit()); }
+    if (usar) { etiquetar(b, 'Enviando…'); b.disabled = true; return telon('Enviando', () => f.submit()); }
     // alternativa: abre el correo del visitante, sin simular envío
     const texto = [...new FormData(f)].filter(([n]) => n[0] !== '_').map(([n, v]) => n + ': ' + v).join('\n');
     location.href = `mailto:${C.correo}?subject=Solicitud de cobertura&body=${encodeURIComponent(texto)}`;
   };
-  addEventListener('pageshow', () => { b.disabled = false; b.textContent = 'Enviar consulta'; });
+  addEventListener('pageshow', () => { b.disabled = false; etiquetar(b, 'Enviar consulta'); });
 })();
