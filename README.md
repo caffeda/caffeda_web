@@ -47,8 +47,8 @@ En GitHub: abre `js/config.js` → icono del lápiz → cambia el texto entre co
 - **Textos de cada sección y línea de la portada:** `textos`.
 - **Correo, teléfono, Instagram y logotipo:** `correo`, `telefono`, `instagram`, `logo`.
 - **Portada:** `hero`. `segundos` es el tiempo entre fotos, `fotos` las de Deportes, `estudio` permite sumar algunas de Estudio al azar (`cuantas`) y `siempre` las que salen en todas las visitas.
-- **Fotos grandes:** `destacadas`. **Proyectos de Deportes:** `proyectos`.
-- **Orden de las galerías:** `galerias`. Cada línea `["foto-1", "foto-2"]` es una fila. Mueve los nombres o las líneas.
+- **Fotos grandes:** `destacadas` (`menuInicio` y `menuContacto` son las del menú). **Proyectos de Deportes:** `proyectos`.
+- **Orden de las galerías:** `galerias`. Cada línea `["foto-1", "foto-2"]` es un bloque y las fotos avanzan de lado en ese orden. Si una línea tiene dos horizontales, salen una encima de otra. Mueve los nombres o las líneas.
 - **Quitar una foto:** borra su nombre de la fila.
 - **Títulos del Fotomaratón:** `titulo`, en la lista `fotos` del final.
 
@@ -57,6 +57,14 @@ En GitHub: abre `js/config.js` → icono del lápiz → cambia el texto entre co
 Los títulos, las preguntas frecuentes y el texto legal se editan en cada `.html`. Las preguntas frecuentes están en `index.html` y en `contacto.html`: si cambias una, cámbiala en los dos.
 
 **Direcciones:** los enlaces van sin `.html` (`caffedapics.com/contacto`). Los archivos sí conservan la extensión: no los renombres. Por eso los enlaces entre páginas no abren si pruebas la web desde tu computador.
+
+## Movimiento y animaciones
+
+- Al abrir o recargar el inicio sale la intro con el logo. Cualquier toque o giro de la rueda la salta.
+- Al bajar, la portada deja de cambiar de foto y aparecen tu nombre y los datos.
+- Si el equipo del visitante tiene las animaciones apagadas, la web usa solo fundidos y las galerías se ven en cuadrícula. En Windows se activan en **Configuración → Accesibilidad → Efectos visuales → Efectos de animación**.
+- Para revisar el movimiento en un equipo que lo tenga apagado: `caffedapics.com/?animaciones=si` (vale mientras no cierres la pestaña; `?animaciones=no` lo quita).
+- Si cambias archivos de `css` o `js`, el navegador puede tardar unos 10 minutos en mostrarlos. Ctrl + Shift + R lo fuerza.
 
 ## 4. Activar el formulario
 
